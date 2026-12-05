@@ -48,7 +48,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-10 border-b border-rose-100 bg-rose-50/95 px-4 py-3 backdrop-blur-md">
+    <header className="sticky top-0 z-10 border-b border-border bg-surface/90 px-4 py-3 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/" className="flex flex-col items-start leading-tight">
           {/* 구름 말풍선: 원 여러 개를 테두리색으로 한 번, 채움색으로 한 번 겹쳐 그려 바깥 윤곽만 남긴다 */}

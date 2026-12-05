@@ -3,6 +3,7 @@
 // 새 자료를 학습시키려면 KNOWLEDGE_SOURCES 에 출처를, KNOWLEDGE_ENTRIES 에 항목을 추가하면 된다.
 import { PRO_RECIPE_COMMON, PRO_RECIPES } from "../proRecipes";
 import { FOILWORK_RECIPES, FOILWORK_TERMS, isPartialDesign } from "../foilworkRecipes";
+import { FIOLE_RECIPES, fioleRecipeLine } from "../fioleRecipes";
 import {
   AMOUNT_BY_LENGTH,
   GRAY_COVER_LEVEL,
@@ -870,4 +871,49 @@ KNOWLEDGE_ENTRIES.push(
     points: r.steps ?? [],
     page: r.page,
   })),
+);
+
+// 피오레 염색 배합 레시피: 사용자 제공 "FIOLE_염색_레시피.docx"(2026-12-05). 데이터는 lib/fioleRecipes.ts.
+const FI = "fiole-recipe-doc";
+KNOWLEDGE_SOURCES.push({
+  id: FI,
+  title: "피오레 염색 배합 레시피 (레드·핑크·퍼플 / 옐로우·올리브·카키 / 브라운·베이지 / 그레이·실버 / 블루·바이올렛)",
+  author: "사용자 제공 문서",
+  url: "",
+  note: "2026-12-05 제공 \"FIOLE_염색_레시피.docx\". 중복 행 2개는 합침. 목표 컬러 매핑은 Claude가 붙임.",
+});
+KNOWLEDGE_ENTRIES.push(
+  ...FIOLE_RECIPES.map((r) => ({
+    id: r.id,
+    sourceId: FI,
+    title: `피오레 레시피: ${r.name} (${r.nameEn})`,
+    keywords: [
+      "피오레",
+      "fiole",
+      "레시피",
+      "배합",
+      r.name.replace(/\s/g, ""),
+      r.nameEn.toLowerCase().replace(/\s/g, ""),
+      ...r.targets.map((t) => t.replace(/\s/g, "")),
+      ...(r.bleachBase ? ["탈색베이스", "탈색모"] : []),
+    ],
+    summary: fioleRecipeLine(r),
+    points: [
+      `시술 전: ${r.before}`,
+      `시술 후: ${r.after}`,
+      ...(r.bleachBase ? ["탈색 베이스에서 진행하는 레시피예요."] : []),
+      ...r.formula.map((f) => `배합: ${f}`),
+      `어울리는 목표 컬러: ${r.targets.join(", ")}`,
+    ],
+  })),
+  {
+    id: "fiole-recipes-list",
+    sourceId: FI,
+    title: "피오레 배합 레시피 전체 목록",
+    keywords: ["피오레", "fiole", "레시피목록", "피오레레시피", "배합표"],
+    summary: `피오레 배합 레시피 ${FIOLE_RECIPES.length}가지를 계열별로 정리했어요.`,
+    points: [...new Set(FIOLE_RECIPES.map((r) => r.group))].map(
+      (g) => `${g}: ${FIOLE_RECIPES.filter((r) => r.group === g).map((r) => r.name).join(", ")}`,
+    ),
+  },
 );

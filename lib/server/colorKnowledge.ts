@@ -175,6 +175,7 @@ const GROUP_LABEL: Record<string, string> = {
   "color-basic-master-book": "컬러 기초 이론",
   "yangleehair-foilwork": "탈색모 디자인 레시피",
   "level-chart-photos-20261007": "레벨 차트 읽기",
+  "fiole-recipe-doc": "피오레 배합 레시피",
 };
 
 export function listKnowledge() {

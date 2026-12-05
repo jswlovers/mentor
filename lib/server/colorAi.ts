@@ -6,6 +6,7 @@ import { COLORFIT_PLANS, isColorfitPlan, type ColorfitPlan } from "./pricing";
 import { harmonyNotes } from "../colorHarmony";
 import { grayHistoryLabel, grayPercentOf } from "../levelChart";
 import { proRecipeNotes } from "../proRecipes";
+import { fioleRecipeNotes } from "../fioleRecipes";
 import { colorBasicNotes, toneUpPlan } from "../colorBasicBook";
 import { foilworkRecipeNotes } from "../foilworkRecipes";
 import { HUE_LABEL, complement, underlyingPigment } from "../colorWheel";
@@ -329,6 +330,7 @@ export function computeRecommendation(input: RecommendInput): Formula {
 
   notes.push(...harmonyNotes(target.name));
   notes.push(...proRecipeNotes(target.name, brand?.id));
+  notes.push(...fioleRecipeNotes(target.name, brand?.id));
   notes.push(
     ...colorBasicNotes({
       targetName: target.name,

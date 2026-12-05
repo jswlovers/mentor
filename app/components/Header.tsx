@@ -48,7 +48,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-10 border-b border-border bg-background/85 px-4 py-3 backdrop-blur-md">
+    <header className="sticky top-0 z-10 border-b border-border bg-surface/90 px-4 py-3 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/" className="flex flex-col items-start leading-tight">
           {/* 구름 말풍선: 원 여러 개를 테두리색으로 한 번, 채움색으로 한 번 겹쳐 그려 바깥 윤곽만 남긴다 */}
@@ -68,15 +68,15 @@ export default function Header() {
                   <path d="M28 36 Q24 48 10 54 Q32 50 42 38 Z" />
                 </g>
               </defs>
-              <use href="#tagline-cloud" fill="#5c3446" stroke="#5c3446" strokeWidth="2.5" />
-              <use href="#tagline-cloud" fill="#1d1219" />
+              <use href="#tagline-cloud" fill="#d9d2c4" stroke="#d9d2c4" strokeWidth="2.5" />
+              <use href="#tagline-cloud" fill="#fcfbf7" />
             </svg>
-            <span className="absolute inset-x-0 top-0 flex h-[29px] items-center justify-center pl-1 text-[10px] text-rose-200/90" style={{ fontFamily: "var(--font-soft)" }}>
+            <span className="absolute inset-x-0 top-0 flex h-[29px] items-center justify-center pl-1 text-[10px] text-muted" style={{ fontFamily: "var(--font-soft)" }}>
               {SITE_TAGLINE}…
             </span>
           </span>
           <span className="flex items-baseline gap-2">
-            <span className="text-lg font-bold tracking-tight text-rose-400">{SITE_LOGO}</span>
+            <span className="text-xl font-black tracking-tight text-accent" style={{ fontFamily: "var(--font-display)" }}>{SITE_LOGO}</span>
             <span className="text-xs text-muted">{SITE_NAME}</span>
           </span>
         </Link>
@@ -89,10 +89,10 @@ export default function Header() {
                   {av.availableNow ? "● 상담 ON" : av.on && av.offNow ? "🌙 불가 시간" : "○ 상담 OFF"}
                 </button>
               )}
-              <Link href="/notifications" className="relative rounded-full border border-border px-3 py-1.5 text-foreground/80 transition hover:border-white/25" aria-label="알림">
+              <Link href="/notifications" className="relative rounded-full border border-border px-3 py-1.5 text-foreground/80 transition hover:border-foreground/25" aria-label="알림">
                 🔔{me.unread > 0 && <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-rose-500 px-1 text-center text-[11px] leading-[18px] text-white">{me.unread > 99 ? "99+" : me.unread}</span>}
               </Link>
-              <Link href="/coins" className="rounded-full border border-border px-3 py-1.5 text-foreground/80 transition hover:border-white/25">{me.coins.toLocaleString()}코인</Link>
+              <Link href="/coins" className="rounded-full border border-border px-3 py-1.5 text-foreground/80 transition hover:border-foreground/25">{me.coins.toLocaleString()}코인</Link>
             </>
           ) : me === null ? (
             <>

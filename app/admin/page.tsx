@@ -81,7 +81,7 @@ function Admin() {
     notifyMeChanged(); // 헤더의 대기 건수 배지도 갱신
   };
   const ask = (msg: string) => prompt(msg) ?? undefined;
-  const btn = "rounded border border-border px-2 py-0.5 text-xs text-foreground hover:border-white/30";
+  const btn = "rounded border border-border px-2 py-0.5 text-xs text-foreground hover:border-foreground/30";
 
   return (
     <div className="px-6 py-6 md:px-10">

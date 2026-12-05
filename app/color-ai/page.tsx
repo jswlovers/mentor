@@ -132,7 +132,7 @@ function ShadeChips({ shades, selected, onToggle }: { shades: PickerShade[]; sel
   return (
     <div className="mt-2 grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1">
       {shades.map((s) => (
-        <button key={s.id} type="button" onClick={() => onToggle(s.id)} title={`${s.lineName} ${s.code}${s.name ? ` · ${s.name}` : ""}`} className={`rounded-lg border px-2 py-1.5 text-left transition ${selected.includes(s.id) ? "border-rose-500 bg-rose-500/15 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>
+        <button key={s.id} type="button" onClick={() => onToggle(s.id)} title={`${s.lineName} ${s.code}${s.name ? ` · ${s.name}` : ""}`} className={`rounded-lg border px-2 py-1.5 text-left transition ${selected.includes(s.id) ? "border-rose-500 bg-rose-100 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>
           <b className="block truncate text-xs font-semibold">{s.code}</b>
           <span className="block truncate text-[10px] opacity-80">{s.name ?? FAMILY_LABEL[s.family]}{s.guessed ? " (추정)" : ""}</span>
         </button>
@@ -210,7 +210,7 @@ function BoxSelect({ src, alt, box, onBox, mode = "box", onPoint, tapBox, marker
   };
   const shown = drag && mode === "box" ? { x0: Math.min(drag.sx, drag.x), y0: Math.min(drag.sy, drag.y), x1: Math.max(drag.sx, drag.x), y1: Math.max(drag.sy, drag.y) } : mode === "box" ? box : null;
   return (
-    <div className="relative mt-2 flex justify-center overflow-hidden rounded-xl border border-white/10 bg-black/30 p-1">
+    <div className="relative mt-2 flex justify-center overflow-hidden rounded-xl border border-border bg-surface-2 p-1">
       <div onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} className="relative cursor-crosshair touch-none select-none">
         <img src={src} alt={alt} draggable={false} className="pointer-events-none block max-h-80 max-w-full" />
         {shown ? <span className="pointer-events-none absolute border-2 border-rose-400 bg-rose-400/15 shadow-[0_0_0_1px_rgba(0,0,0,0.5)]" style={{ left: `${shown.x0 * 100}%`, top: `${shown.y0 * 100}%`, width: `${(shown.x1 - shown.x0) * 100}%`, height: `${(shown.y1 - shown.y0) * 100}%` }} /> : null}
@@ -283,11 +283,11 @@ function TargetPhotoFinder({ selected, onPick }: { selected: TargetColor; onPick
   return (
     <div className="mt-2">
       <div className="flex flex-wrap items-center gap-2 text-[11px]">
-        <label className="cursor-pointer rounded-full border border-rose-500/60 px-2.5 py-1 font-semibold text-rose-300 hover:bg-rose-500/10">
+        <label className="cursor-pointer rounded-full border border-rose-500/60 px-2.5 py-1 font-semibold text-rose-300 hover:bg-rose-50">
           {url ? "다른 사진으로 찾기" : "사진으로 찾기"}
           <input type="file" accept="image/*" onChange={choose} className="sr-only" />
         </label>
-        <label className="cursor-pointer rounded-full border border-rose-500/60 px-2.5 py-1 font-semibold text-rose-300 hover:bg-rose-500/10">
+        <label className="cursor-pointer rounded-full border border-rose-500/60 px-2.5 py-1 font-semibold text-rose-300 hover:bg-rose-50">
           카메라로 촬영
           <input type="file" accept="image/*" capture="environment" onChange={choose} className="sr-only" />
         </label>
@@ -298,14 +298,14 @@ function TargetPhotoFinder({ selected, onPick }: { selected: TargetColor; onPick
         <>
           <BoxSelect src={url} alt="목표 컬러 참고 사진" box={box} onBox={select} tapBox={0.08} hint={found ? null : "원하는 머리색 부분을 손가락으로 드래그해 박스로 골라주세요"} />
           {found ? (
-            <div className="mt-2 rounded-lg bg-white/5 px-3 py-2 text-[11px]">
+            <div className="mt-2 rounded-lg bg-foreground/5 px-3 py-2 text-[11px]">
               <div className="flex items-center gap-2">
-                <span className="h-5 w-5 shrink-0 rounded ring-1 ring-white/20" style={{ backgroundColor: found.hex }} />
+                <span className="h-5 w-5 shrink-0 rounded ring-1 ring-foreground/20" style={{ backgroundColor: found.hex }} />
                 <span className="text-muted">찾은 색 · 약 <b className="text-foreground">{found.level}레벨</b> · 가까운 컬러</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {found.candidates.map((c, i) => (
-                  <button key={c.name} type="button" onClick={() => onPick(c, found.level)} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${selected.name === c.name ? "border-rose-500 bg-rose-500/15 font-bold text-rose-300" : "border-border text-muted hover:text-foreground"}`}>
+                  <button key={c.name} type="button" onClick={() => onPick(c, found.level)} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${selected.name === c.name ? "border-rose-500 bg-rose-100 font-bold text-rose-300" : "border-border text-muted hover:text-foreground"}`}>
                     <span className="h-3 w-3 rounded-full" style={{ backgroundColor: c.color }} />
                     {i + 1}. {c.name}
                   </button>
@@ -560,7 +560,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">Color Diagnosis</p>
         <div className="mt-1 flex items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">컬러핏 AI</h1>
+            <h1 className="display-title mt-1 break-keep text-3xl sm:text-4xl md:text-6xl">컬러핏 AI</h1>
             <p className="mt-1 text-sm text-muted">모발 상태에 맞는 염색 배합을 설계하세요.</p>
           </div>
           <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-muted">BETA</span>
@@ -592,7 +592,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                   hint={pickingWhite ? "사진 속 흰 수건·종이·벽을 눌러주세요" : hairBox ? null : "모발 부분만 손가락으로 드래그해 박스로 골라주세요 (위쪽이 뿌리)"}
                 />
                 <div className="mt-2 flex gap-2">
-                  <label className="flex-1 cursor-pointer rounded-lg border border-white/20 px-4 py-2 text-center text-sm font-bold text-foreground">
+                  <label className="flex-1 cursor-pointer rounded-lg border border-foreground/20 px-4 py-2 text-center text-sm font-bold text-foreground">
                     다른 사진
                     <input type="file" accept="image/*" onChange={selectPhoto} className="sr-only" />
                   </label>
@@ -602,8 +602,8 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                 </div>
               </>
             ) : (
-              <div className="mt-4 flex min-h-56 flex-col items-center justify-center rounded-xl border border-white/10 bg-black/30 px-5 text-center">
-                <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-rose-500/20 text-2xl">◎</div>
+              <div className="mt-4 flex min-h-56 flex-col items-center justify-center rounded-xl border border-border bg-surface-2 px-5 text-center">
+                <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-rose-100 text-2xl">◎</div>
                 <p className="mt-3 font-semibold">모발 사진을 선택해 주세요</p>
                 <p className="mt-1 text-xs leading-5 text-muted">자연광에서 모발 전체가 보이게, 흰 수건이나 종이를 함께 찍으면 조명 보정이 정확해져요. 사진을 고른 뒤 모발 부분을 드래그해 박스로 선택해요.</p>
                 <label className="mt-4 cursor-pointer rounded-lg bg-rose-500 px-4 py-2 text-sm font-bold text-white hover:bg-rose-400">
@@ -626,18 +626,18 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
             ) : null}
             <div className="mt-3 grid grid-cols-3 gap-2">
               {(["뿌리", "중간", "끝"] as const).map((zone, index) => (
-                <div key={zone} className="rounded-lg bg-white/5 px-2 py-2.5">
+                <div key={zone} className="rounded-lg bg-foreground/5 px-2 py-2.5">
                   <span className="flex items-center justify-between text-[11px] text-muted">
                     {zone}
                     {measured ? (
                       <span className="flex gap-1">
-                        <button type="button" aria-label={`${zone} 레벨 낮추기`} onClick={() => nudge(index, -1)} className="h-5 w-5 rounded bg-white/10 text-xs leading-5 text-foreground">−</button>
-                        <button type="button" aria-label={`${zone} 레벨 높이기`} onClick={() => nudge(index, 1)} className="h-5 w-5 rounded bg-white/10 text-xs leading-5 text-foreground">+</button>
+                        <button type="button" aria-label={`${zone} 레벨 낮추기`} onClick={() => nudge(index, -1)} className="h-5 w-5 rounded bg-foreground/10 text-xs leading-5 text-foreground">−</button>
+                        <button type="button" aria-label={`${zone} 레벨 높이기`} onClick={() => nudge(index, 1)} className="h-5 w-5 rounded bg-foreground/10 text-xs leading-5 text-foreground">+</button>
                       </span>
                     ) : null}
                   </span>
                   <strong className="mt-1 flex items-center gap-1.5 text-sm">
-                    {analysis ? <span className="h-3 w-3 shrink-0 rounded-sm ring-1 ring-white/20" style={{ backgroundColor: levelColor([analysis.root, analysis.mid, analysis.end][index]) }} /> : null}
+                    {analysis ? <span className="h-3 w-3 shrink-0 rounded-sm ring-1 ring-foreground/20" style={{ backgroundColor: levelColor([analysis.root, analysis.mid, analysis.end][index]) }} /> : null}
                     {analysis ? `${[analysis.root, analysis.mid, analysis.end][index]} 레벨` : "분석 대기"}
                   </strong>
                 </div>
@@ -646,7 +646,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
             {measured ? (
               <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted">
                 <span>조명 보정 {lightOffset > 0 ? "+" : ""}{lightOffset}레벨{adjust.some((v) => v !== 0) ? ` · 수동 ${adjust.map((v) => (v > 0 ? `+${v}` : v)).join("/")}` : ""}</span>
-                {adjust.some((v) => v !== 0) ? <button type="button" onClick={rememberLighting} className="rounded-full bg-rose-500/15 px-2.5 py-1 font-semibold text-rose-300">이 조명 기억하기</button> : null}
+                {adjust.some((v) => v !== 0) ? <button type="button" onClick={rememberLighting} className="rounded-full bg-rose-100 px-2.5 py-1 font-semibold text-rose-300">이 조명 기억하기</button> : null}
                 {lightOffset !== 0 ? <button type="button" onClick={resetLighting} className="rounded-full border border-border px-2.5 py-1 hover:text-foreground">조명 보정 초기화</button> : null}
               </div>
             ) : null}
@@ -664,11 +664,11 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
             <div className="mt-5">
               <div className="flex items-center justify-between"><h3 className="text-sm font-bold">시술 이력</h3><span className="text-xs text-muted">복수 선택</span></div>
               <div className="mt-2 flex flex-wrap gap-2">
-                {histories.map((history) => <button key={history} type="button" onClick={() => toggle(history, selectedHistory, setSelectedHistory)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${selectedHistory.includes(history) ? "border-rose-500 bg-rose-500/15 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>{history}</button>)}
+                {histories.map((history) => <button key={history} type="button" onClick={() => toggle(history, selectedHistory, setSelectedHistory)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${selectedHistory.includes(history) ? "border-rose-500 bg-rose-100 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>{history}</button>)}
               </div>
               <div className="mt-3 flex items-center justify-between"><h3 className="text-xs font-bold text-muted">새치</h3><span className="text-xs text-muted">하나만 선택</span></div>
               <div className="mt-2 flex flex-wrap gap-2">
-                {GRAY_PERCENTS.map((p) => <button key={p} type="button" onClick={() => setGrayPercent(grayPercent === p ? 0 : p)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${grayPercent === p ? "border-rose-500 bg-rose-500/15 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>{grayHistoryLabel(p)}</button>)}
+                {GRAY_PERCENTS.map((p) => <button key={p} type="button" onClick={() => setGrayPercent(grayPercent === p ? 0 : p)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${grayPercent === p ? "border-rose-500 bg-rose-100 text-rose-300" : "border-border text-muted hover:text-foreground"}`}>{grayHistoryLabel(p)}</button>)}
               </div>
             </div>
 
@@ -682,7 +682,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                     <div className="mt-1 flex flex-wrap gap-x-1 gap-y-1.5">
                       {TARGET_COLORS.filter((c) => c.group === group).map((color) => (
                         <button key={color.name} type="button" onClick={() => setSelectedColor(color)} className="flex w-11 flex-col items-center gap-0.5">
-                          <span style={{ backgroundColor: color.color }} className={`h-7 w-7 rounded-full ring-1 ring-white/15 ring-offset-1 ring-offset-surface ${selectedColor.name === color.name ? "ring-2 ring-rose-400" : ""}`} />
+                          <span style={{ backgroundColor: color.color }} className={`h-7 w-7 rounded-full ring-1 ring-foreground/15 ring-offset-1 ring-offset-surface ${selectedColor.name === color.name ? "ring-2 ring-rose-400" : ""}`} />
                           <span className={`text-center text-[9px] leading-[11px] tracking-tight ${selectedColor.name === color.name ? "font-bold text-rose-300" : "text-muted"}`}>{color.name}</span>
                         </button>
                       ))}
@@ -714,7 +714,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {selectedTubes.map((id) => {
                     const ref = findShade(id);
-                    return <button key={id} type="button" onClick={() => toggle(id, selectedTubes, setSelectedTubes)} className="rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-300">{ref ? `${ref.line.name} ${ref.shade.code}` : id} ✕</button>;
+                    return <button key={id} type="button" onClick={() => toggle(id, selectedTubes, setSelectedTubes)} className="rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-semibold text-rose-300">{ref ? `${ref.line.name} ${ref.shade.code}` : id} ✕</button>;
                   })}
                 </div>
               ) : null}
@@ -741,7 +741,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                   {formula.mix.map((item, i) => (
                     <span key={item.tube} className="flex items-center gap-2">
-                      <div className={`rounded-lg px-4 py-3 text-center ${item.owned ? "bg-white/5 border border-white/10" : "bg-amber-500/15 ring-1 ring-amber-400/50"}`}>
+                      <div className={`rounded-lg px-4 py-3 text-center ${item.owned ? "bg-foreground/5 border border-foreground/10" : "bg-amber-500/15 ring-1 ring-amber-400/50"}`}>
                         <b className="block text-lg">{item.grams}g</b>
                         <span className="text-xs text-muted">{item.tube}{!item.owned ? " (구매 필요)" : ""}</span>
                       </div>

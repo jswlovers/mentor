@@ -66,9 +66,9 @@ export default function Home() {
 
   return (
     <div className="pb-16">
-      <section className="border-b border-border bg-surface px-6 py-10 md:px-10 md:py-14">
+      <section className="border-b border-border px-6 py-10 md:px-10 md:py-14">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose-400">Hey, SAM</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
+        <h1 className="display-title mt-3 break-keep text-3xl sm:text-4xl md:text-6xl">
           {me ? `${me.name}님, 오늘도 좋은 헤어 되세요` : "지금, 전문가에게 물어보세요"}
         </h1>
         <p className="mt-2 text-sm text-muted md:text-base">질문·1:1 상담·컬러 진단까지 한 곳에서 해결해요.</p>
@@ -76,8 +76,8 @@ export default function Home() {
 
         <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 md:max-w-2xl">
           {ACTIONS.map((a) => (
-            <Link key={a.href} href={a.href} className="rounded-2xl border border-border bg-surface-2 px-3 py-5 text-center transition hover:border-white/20 hover:bg-white/5">
-              <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-rose-500/15 text-lg text-rose-300">{a.icon}</div>
+            <Link key={a.href} href={a.href} className="rounded-2xl border border-border bg-surface px-3 py-5 text-center transition hover:border-foreground/20">
+              <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-rose-100 text-lg text-rose-300">{a.icon}</div>
               <p className="mt-2.5 text-sm font-bold">{a.label}</p>
               <p className="mt-0.5 text-[11px] text-muted">{a.sub}</p>
             </Link>
@@ -112,9 +112,9 @@ export default function Home() {
       <ul className="mt-5 grid gap-3 px-6 md:grid-cols-2 md:px-10">
         {list.map((q) => (
           <li key={q.id}>
-            <Link href={`/q/${q.id}`} className="block h-full rounded-2xl border border-border bg-surface p-4 transition hover:border-white/20 hover:bg-surface-2">
+            <Link href={`/q/${q.id}`} className="block h-full rounded-2xl border border-border bg-surface p-4 transition hover:border-foreground/20 hover:bg-surface-2">
               <div className="mb-2 flex items-center gap-1.5 text-[11px]">
-                <span className="rounded-full bg-rose-500/15 px-2 py-0.5 font-semibold text-rose-300">{q.category}</span>
+                <span className="rounded-full bg-rose-100 px-2 py-0.5 font-semibold text-rose-300">{q.category}</span>
                 {q.consult_status === "open" && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-300">1:1 상담 중</span>}
                 <span className={`ml-auto font-semibold ${q.status === "solved" ? "text-emerald-400" : "text-muted"}`}>
                   {q.status === "solved" ? "해결됨" : "답변 대기"}

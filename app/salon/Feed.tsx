@@ -68,7 +68,7 @@ export default function Feed({ salon, meId, isExpert }: { salon: Salon; meId: st
           </li>
         ))}
       </ul>
-      {hasMore && posts && <button onClick={() => load(posts[posts.length - 1].id)} className="w-full rounded-lg border border-border py-2 text-sm hover:border-white/30">더 보기</button>}
+      {hasMore && posts && <button onClick={() => load(posts[posts.length - 1].id)} className="w-full rounded-lg border border-border py-2 text-sm hover:border-foreground/30">더 보기</button>}
     </div>
   );
 }
@@ -117,7 +117,7 @@ function Composer({ onPosted }: { onPosted: () => void }) {
         </ul>
       )}
       <div className="flex items-center gap-2">
-        <label className={`cursor-pointer rounded-lg border border-border px-3 py-2 text-xs text-foreground hover:border-white/30 ${files.length >= MAX_PHOTOS ? "pointer-events-none opacity-50" : ""}`}>
+        <label className={`cursor-pointer rounded-lg border border-border px-3 py-2 text-xs text-foreground hover:border-foreground/30 ${files.length >= MAX_PHOTOS ? "pointer-events-none opacity-50" : ""}`}>
           📷 사진 ({files.length}/{MAX_PHOTOS})
           <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
         </label>
@@ -156,7 +156,7 @@ function Comments({ post, meId, isOwner, onChange }: { post: Post; meId: string;
       ))}
       <form onSubmit={send} className="flex gap-2">
         <input value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="피드백 남기기" className="min-w-0 flex-1 rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-sm text-foreground placeholder:text-muted" />
-        <button disabled={!text.trim()} className="rounded-lg border border-border px-3 text-xs hover:border-white/30 disabled:opacity-50">등록</button>
+        <button disabled={!text.trim()} className="rounded-lg border border-border px-3 text-xs hover:border-foreground/30 disabled:opacity-50">등록</button>
       </form>
     </div>
   );

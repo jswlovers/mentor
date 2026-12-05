@@ -30,7 +30,7 @@ export default function ConsultAvailability({ av }: { av: Availability }) {
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">상담 ON/OFF</h2>
         <button type="button" role="switch" aria-checked={av.on} onClick={() => post({ on: !av.on }, av.on ? "상담을 껐어요" : "상담을 켰어요")}
-          className={`relative h-7 w-12 rounded-full transition ${av.on ? "bg-emerald-500" : "bg-white/15"}`}>
+          className={`relative h-7 w-12 rounded-full transition ${av.on ? "bg-emerald-500" : "bg-foreground/15"}`}>
           <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${av.on ? "left-6" : "left-1"}`} />
         </button>
       </div>
@@ -51,7 +51,7 @@ export default function ConsultAvailability({ av }: { av: Availability }) {
         {useOff && start > end && <p className="text-xs text-muted">자정을 넘겨 다음 날 {end}까지 쉬어요.</p>}
         <button type="button" disabled={useOff && start === end}
           onClick={() => useOff ? post({ offStart: start, offEnd: end }, `매일 ${start}~${end}에는 상담 요청을 받지 않아요`) : post({ offStart: null, offEnd: null }, "상담 불가 시간을 해제했어요")}
-          className="w-full rounded-lg border border-border bg-surface-2 py-2 text-sm font-medium text-foreground hover:border-white/30 disabled:opacity-40">
+          className="w-full rounded-lg border border-border bg-surface-2 py-2 text-sm font-medium text-foreground hover:border-foreground/30 disabled:opacity-40">
           {useOff && start === end ? "시작과 끝 시간이 달라야 해요" : "불가 시간 저장"}
         </button>
         <p className="text-[11px] text-muted">불가 시간에는 ON이어도 자동으로 &apos;쉬는 중&apos;이 되어 호출 알림이 오지 않고, 질문자가 지정할 수도 없어요.</p>

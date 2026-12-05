@@ -77,7 +77,7 @@ export default function Coins() {
 
   return (
     <div className="mx-auto max-w-xl space-y-5 px-6 py-8">
-      <section className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-4">
+      <section className="rounded-xl border border-rose-500/20 bg-rose-50 p-4">
         <p className="text-xs text-rose-300">내 코인 (1코인 = 1원)</p>
         <p className="text-3xl font-bold">{me ? me.coins.toLocaleString() : "…"}</p>
       </section>
@@ -95,7 +95,7 @@ export default function Coins() {
             const p = COLORFIT_PLANS[k];
             const current = usage?.plan === k;
             return (
-              <div key={k} className={`rounded-lg border p-3 ${current ? "border-rose-500 bg-rose-500/10" : "border-border bg-surface-2"}`}>
+              <div key={k} className={`rounded-lg border p-3 ${current ? "border-rose-500 bg-rose-50" : "border-border bg-surface-2"}`}>
                 <p className="flex items-center justify-between text-xs font-semibold">{p.label}{current ? <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] text-white">이용 중</span> : null}</p>
                 <p className="mt-1 text-base font-bold">{p.price ? `월 ${p.price.toLocaleString()}원` : "0원"}</p>
                 <p className="text-xs text-muted">AI 추천 월 {p.monthly}회{p.price ? ` · 1회 약 ${Math.round(p.price / p.monthly).toLocaleString()}원` : ""}</p>

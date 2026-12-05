@@ -48,7 +48,7 @@ export default function ExpertProfile() {
   if (p === null) return (
     <div className="space-y-2 p-8 text-center text-sm text-muted">
       <p>{failed ? "프로필을 불러오지 못했어요. 인터넷 연결을 확인해 주세요." : "전문가를 찾을 수 없어요."}</p>
-      {failed && <button onClick={() => { setP(undefined); loadProfile(); }} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-white/30">다시 시도</button>}
+      {failed && <button onClick={() => { setP(undefined); loadProfile(); }} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-foreground/30">다시 시도</button>}
       <p><Link href="/experts" className="text-rose-400 underline">전문가 찾기로 돌아가기</Link></p>
     </div>
   );
@@ -58,7 +58,7 @@ export default function ExpertProfile() {
       <div className="flex items-start gap-4">
       <Avatar name={p.name} url={p.photoUrl} size={88} />
       <div className="min-w-0">
-        <h1 className="text-lg font-bold">{p.name} <span className="rounded bg-rose-500/15 px-1.5 py-0.5 align-middle text-xs font-normal text-rose-300">검증 전문가</span>
+        <h1 className="text-lg font-bold">{p.name} <span className="rounded bg-rose-100 px-1.5 py-0.5 align-middle text-xs font-normal text-rose-300">검증 전문가</span>
           {p.grade > 0 && <span className="ml-1 rounded bg-amber-500/15 px-1.5 py-0.5 align-middle text-xs font-semibold text-amber-300">{p.gradeLabel} · 상담비 +{p.gradePlusPct}%</span>}
           {p.licenseVerified && <span className="ml-1 rounded bg-emerald-500/15 px-1.5 py-0.5 align-middle text-xs font-normal text-emerald-300">면허 확인</span>}</h1>
         {(p.salon || p.years != null) && <p className="mt-0.5 text-sm text-foreground/80">{p.years != null && `경력 ${p.years}년`}{p.years != null && p.salon && " · "}{p.salon && `🏢 ${p.salon}`}</p>}
@@ -69,13 +69,13 @@ export default function ExpertProfile() {
         <p className="mt-1 text-xs text-muted">완료한 상담 {p.consultations}건 · 답변 {p.answers}건{p.medianResponseMinutes !== null && ` · 보통 ${p.medianResponseMinutes}분 안에 응답`} · {p.available ? "응대 가능" : "지금은 쉬는 중"}{p.offHours && ` · 상담 불가 ${p.offHours}`}</p>
         <p className="mt-1 flex flex-wrap gap-1">
           {p.categories.length > 0
-            ? p.categories.map((c) => <span key={c} className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">{c}</span>)
-            : <span className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">전 분야</span>}
+            ? p.categories.map((c) => <span key={c} className="rounded bg-foreground/5 px-1.5 py-0.5 text-[11px] text-muted">{c}</span>)
+            : <span className="rounded bg-foreground/5 px-1.5 py-0.5 text-[11px] text-muted">전 분야</span>}
         </p>
       </div>
       </div>
       <Link href={`/ask?expert=${p.id}${category ? `&category=${encodeURIComponent(category)}` : ""}`}
-        className={`block rounded-lg py-3 text-center font-medium transition ${p.available ? "bg-rose-500 text-white hover:bg-rose-400" : "border border-border text-foreground hover:border-white/30"}`}>
+        className={`block rounded-lg py-3 text-center font-medium transition ${p.available ? "bg-rose-500 text-white hover:bg-rose-400" : "border border-border text-foreground hover:border-foreground/30"}`}>
         {p.available ? `${p.name} 전문가에게 질문하기${category ? ` (${category})` : ""}` : "질문 남기기 (지금은 쉬는 중이에요)"}
       </Link>
       <p className="whitespace-pre-wrap rounded-lg border border-border bg-surface p-3 text-sm">{p.bio}</p>
@@ -112,14 +112,14 @@ export default function ExpertProfile() {
         {reviews.map((r) => (
           <li key={r.id} className="rounded-lg border border-border bg-surface p-3 text-sm">
             <p><span className="text-amber-400">{stars(r.rating)}</span> <span className="text-xs text-muted">{r.asker_name} · {timeAgo(r.created_at)}</span>
-              {r.category && <span className="ml-1 rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">{r.category}</span>}</p>
+              {r.category && <span className="ml-1 rounded bg-foreground/5 px-1.5 py-0.5 text-[11px] text-muted">{r.category}</span>}</p>
             {r.comment && <p className="mt-1 whitespace-pre-wrap">{r.comment}</p>}
           </li>
         ))}
         {reviews.length === 0 && <li className="text-sm text-muted">후기가 없어요</li>}
       </ul>
       {hasMore && (
-        <button onClick={() => loadReviews(rcat, reviews[reviews.length - 1].id)} className="w-full rounded-lg border border-border py-2 text-sm text-foreground hover:border-white/30">후기 더 보기</button>
+        <button onClick={() => loadReviews(rcat, reviews[reviews.length - 1].id)} className="w-full rounded-lg border border-border py-2 text-sm text-foreground hover:border-foreground/30">후기 더 보기</button>
       )}
 
       {zoom && (

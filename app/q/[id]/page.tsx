@@ -50,7 +50,7 @@ export default function Detail() {
     <div className="mx-auto max-w-2xl space-y-4 px-6 py-8">
       <div>
         <div className="mb-1 flex gap-1.5 text-xs">
-          <span className="rounded bg-white/5 px-1.5 py-0.5 text-muted">{q.category}</span>
+          <span className="rounded bg-foreground/5 px-1.5 py-0.5 text-muted">{q.category}</span>
           <span className={q.status === "solved" ? "text-emerald-400" : "text-rose-400"}>{q.status === "solved" ? "해결됨" : "답변 대기"}</span>
         </div>
         <h1 className="text-lg font-bold">{q.title}</h1>
@@ -72,7 +72,7 @@ export default function Detail() {
         </dl>
       </div>
       {chatLabel && (
-        <Link href={`/chat/${q.id}`} className="block rounded-lg border border-rose-500 py-2.5 text-center text-sm font-medium text-rose-400 hover:bg-rose-500/10">{chatLabel}</Link>
+        <Link href={`/chat/${q.id}`} className="block rounded-lg border border-rose-500 py-2.5 text-center text-sm font-medium text-rose-400 hover:bg-rose-50">{chatLabel}</Link>
       )}
       <h2 className="text-sm font-semibold">답변 {answers.length}</h2>
       <ul className="space-y-3">
@@ -80,7 +80,7 @@ export default function Detail() {
           <li key={a.id} className={`rounded-lg border p-3 ${a.accepted ? "border-emerald-500/40 bg-emerald-500/10" : "border-border bg-surface"}`}>
             <div className="mb-1 flex items-center gap-1.5 text-xs">
               {a.is_expert ? <Link href={`/experts/${a.author_id}`} className="font-bold underline">{a.author_name}</Link> : <b>{a.author_name}</b>}
-              {a.is_expert ? <span className="rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-300">검증 전문가</span> : null}
+              {a.is_expert ? <span className="rounded bg-rose-100 px-1.5 py-0.5 text-rose-300">검증 전문가</span> : null}
               {a.accepted ? <span className="text-emerald-400">채택됨</span> : null}
               <span className="text-muted">{timeAgo(a.created_at)}</span>
             </div>

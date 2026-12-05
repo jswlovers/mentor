@@ -151,7 +151,7 @@ function Experts() {
           ⚡ 지금 바로 답변 가능한 전문가 찾기{category ? ` (${category})` : ""}
         </button>
         {now && (
-          <section className="space-y-2 rounded-xl border border-rose-500/40 bg-rose-500/5 p-3 text-sm" aria-label="지금 답변 가능한 전문가" aria-live="polite">
+          <section className="space-y-2 rounded-xl border border-rose-500/40 bg-rose-50 p-3 text-sm" aria-label="지금 답변 가능한 전문가" aria-live="polite">
             <div className="flex items-center justify-between">
               <b>지금 온라인인 전문가 {now.length}명{category ? ` · ${category}` : ""}</b>
               <span className="flex items-center gap-3">
@@ -168,7 +168,7 @@ function Experts() {
                 <ul className="grid gap-1.5 sm:grid-cols-2">
                   {now.map((e) => (
                     <li key={e.id}>
-                      <label className={`flex cursor-pointer items-center gap-2 rounded-lg border p-2 ${sel.includes(e.id) ? "border-rose-500 bg-rose-500/10" : "border-border"}`}>
+                      <label className={`flex cursor-pointer items-center gap-2 rounded-lg border p-2 ${sel.includes(e.id) ? "border-rose-500 bg-rose-50" : "border-border"}`}>
                         <input type="checkbox" checked={sel.includes(e.id)} onChange={() => toggle(e.id)} />
                         <Avatar name={e.name} url={e.photoUrl} size={32} />
                         <span className="min-w-0 text-xs">
@@ -184,7 +184,7 @@ function Experts() {
                 </ul>
                 <Link href={sel.length ? `/ask?experts=${sel.join(",")}${category ? `&category=${encodeURIComponent(category)}` : ""}` : "#"}
                   aria-disabled={sel.length === 0} onClick={(ev) => { if (sel.length === 0) ev.preventDefault(); }}
-                  className={`block rounded-lg py-2.5 text-center font-medium ${sel.length ? "bg-rose-500 text-white hover:bg-rose-400" : "cursor-not-allowed bg-white/10 text-muted"}`}>
+                  className={`block rounded-lg py-2.5 text-center font-medium ${sel.length ? "bg-rose-500 text-white hover:bg-rose-400" : "cursor-not-allowed bg-foreground/10 text-muted"}`}>
                   {sel.length ? `선택한 ${sel.length}명에게 질문하기` : "전문가를 한 명 이상 골라주세요"}
                 </Link>
               </>
@@ -201,13 +201,13 @@ function Experts() {
       </div>
       <ul className="grid gap-3 px-6 py-4 md:grid-cols-2 md:px-10">
         {list?.map((e) => (
-          <li key={e.id} className="overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-white/20">
+          <li key={e.id} className="overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-foreground/20">
             <Link href={`/experts/${e.id}${category ? `?category=${encodeURIComponent(category)}` : ""}`} className="flex gap-3 p-4 transition hover:bg-surface-2">
               <Avatar name={e.name} url={e.photoUrl} size={48} />
               <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <b>{e.name}</b>
-                <span className="rounded bg-rose-500/15 px-1.5 py-0.5 text-[11px] text-rose-300">검증 전문가</span>
+                <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[11px] text-rose-300">검증 전문가</span>
                 {e.grade > 0 && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-amber-300">{e.gradeLabel} · 상담비 +{e.gradePlusPct}%</span>}
                 {e.licenseVerified && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] text-emerald-300">면허 확인</span>}
                 {e.isNew && <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[11px] text-sky-300">신규</span>}
@@ -225,13 +225,13 @@ function Experts() {
               </p>
               <p className="mt-1 flex flex-wrap gap-1">
                 {e.categories.length > 0
-                  ? e.categories.map((c) => <span key={c} className={`rounded px-1.5 py-0.5 text-[11px] ${c === category ? "bg-rose-500/15 text-rose-300" : "bg-white/5 text-muted"}`}>{c}</span>)
-                  : <span className="rounded bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">전 분야</span>}
+                  ? e.categories.map((c) => <span key={c} className={`rounded px-1.5 py-0.5 text-[11px] ${c === category ? "bg-rose-100 text-rose-300" : "bg-foreground/5 text-muted"}`}>{c}</span>)
+                  : <span className="rounded bg-foreground/5 px-1.5 py-0.5 text-[11px] text-muted">전 분야</span>}
               </p>
               </div>
             </Link>
             <Link href={`/ask?expert=${e.id}${category ? `&category=${encodeURIComponent(category)}` : ""}`}
-              className={`block border-t border-border px-4 py-2 text-center text-sm font-medium transition ${e.available ? "text-rose-400 hover:bg-rose-500/10" : "text-muted hover:bg-surface-2"}`}>
+              className={`block border-t border-border px-4 py-2 text-center text-sm font-medium transition ${e.available ? "text-rose-400 hover:bg-rose-50" : "text-muted hover:bg-surface-2"}`}>
               {e.available ? `${e.name} 전문가에게 질문하기${category ? ` (${category})` : ""}` : "질문 남기기 (지금은 쉬는 중)"}
             </Link>
           </li>
@@ -239,14 +239,14 @@ function Experts() {
         {error && (
           <li className="space-y-2 p-8 text-center text-sm text-muted md:col-span-2">
             <p>전문가 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>
-            <button onClick={() => { setError(false); setList(null); setReloadKey((k) => k + 1); }} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-white/30">다시 시도</button>
+            <button onClick={() => { setError(false); setList(null); setReloadKey((k) => k + 1); }} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-foreground/30">다시 시도</button>
           </li>
         )}
         {!error && list && list.length === 0 && <li className="p-8 text-center text-sm text-muted md:col-span-2">조건에 맞는 전문가가 없어요.</li>}
         {!error && !list && <li className="p-8 text-center text-sm text-muted md:col-span-2">불러오는 중…</li>}
         {!error && list && list.length < total && (
           <li className="md:col-span-2">
-            <button onClick={loadMore} disabled={loadingMore} className="w-full rounded-lg border border-border py-2.5 text-sm text-foreground hover:border-white/30 disabled:opacity-60">
+            <button onClick={loadMore} disabled={loadingMore} className="w-full rounded-lg border border-border py-2.5 text-sm text-foreground hover:border-foreground/30 disabled:opacity-60">
               {loadingMore ? "불러오는 중…" : `더 보기 (${list.length}/${total})`}
             </button>
           </li>

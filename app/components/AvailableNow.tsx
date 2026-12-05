@@ -28,7 +28,7 @@ export default function AvailableNow({ category, className = "" }: { category?: 
   const href = `/experts?available=1${category ? `&category=${encodeURIComponent(category)}` : ""}`;
   return (
     <Link href={href} className={`inline-flex items-center gap-1.5 text-xs font-medium hover:underline ${n > 0 ? "text-emerald-400" : "text-muted"} ${className}`}>
-      <span className={`h-2 w-2 rounded-full ${n > 0 ? "animate-pulse bg-emerald-400" : "bg-white/20"}`} />
+      <span className={`h-2 w-2 rounded-full ${n > 0 ? "animate-pulse bg-emerald-400" : "bg-foreground/20"}`} />
       {n > 0
         ? `지금 ${category ? `${category} ` : ""}응대 가능한 전문가 ${n}명`
         : `지금 ${category ? `${category} ` : ""}응대 가능한 전문가가 없어요 · 질문을 남기면 돌아오는 대로 알려드려요`}

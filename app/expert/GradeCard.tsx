@@ -11,7 +11,7 @@ export type GradeInfo = {
 export default function GradeCard({ g }: { g: GradeInfo }) {
   const { stats, next } = g;
   const bar = (now: number, goal: number) => (
-    <span className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-white/10">
+    <span className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-foreground/10">
       <span className="block h-full rounded-full bg-amber-400" style={{ width: `${Math.min(100, goal ? (now / goal) * 100 : 100)}%` }} />
     </span>
   );

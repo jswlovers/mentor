@@ -69,7 +69,7 @@ export default function Expert() {
       <div className="mx-auto max-w-xl space-y-3 px-6 py-8">
         <h1 className="text-lg font-bold">전문가 신청</h1>
         {me.expertStatus === "pending" && <p className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3 text-sm text-amber-300">검토 중이에요. 승인되면 이 화면이 전문가 센터로 바뀌어요.</p>}
-        {me.expertStatus === "rejected" && <p className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-sm text-rose-300">이전 신청이 반려됐어요. 내용을 보완해 다시 신청해주세요.</p>}
+        {me.expertStatus === "rejected" && <p className="rounded-lg border border-rose-500/20 bg-rose-50 p-3 text-sm text-rose-300">이전 신청이 반려됐어요. 내용을 보완해 다시 신청해주세요.</p>}
         {me.expertStatus !== "pending" && (
           <form onSubmit={apply} className="space-y-3">
             <div className="rounded-lg border border-border bg-surface p-3 text-xs leading-5 text-muted">
@@ -100,7 +100,7 @@ export default function Expert() {
                 {licensePreview
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={licensePreview} alt="면허증 미리보기" className="h-16 w-16 shrink-0 rounded object-cover" />
-                  : <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded bg-white/5 text-2xl">📷</span>}
+                  : <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded bg-foreground/5 text-2xl">📷</span>}
                 <span className="min-w-0 flex-1 font-normal">
                   <span className="block font-semibold text-foreground">{license ? "사진이 첨부됐어요" : "여기를 눌러 면허증·자격증 사진 첨부"}</span>
                   <span className="block truncate text-muted">{license ? `${license.name} · 눌러서 다른 사진으로 바꾸기` : "휴대폰은 촬영하거나 앨범에서 고를 수 있어요"}</span>
@@ -146,7 +146,7 @@ export default function Expert() {
         <label className="flex items-center gap-2 text-xs text-muted">경력
           <input type="number" min={0} max={60} inputMode="numeric" className={`${input} w-20`} value={myYears} onChange={(e) => setMyYears(e.target.value)} />년 (전문가 찾기·프로필에 표시돼요)
         </label>
-        <button onClick={saveSettings} className="w-full rounded-lg border border-border bg-surface-2 py-2 text-sm font-medium text-foreground hover:border-white/30">저장</button>
+        <button onClick={saveSettings} className="w-full rounded-lg border border-border bg-surface-2 py-2 text-sm font-medium text-foreground hover:border-foreground/30">저장</button>
         {smsg && <p className="text-xs text-muted">{smsg}</p>}
       </section>
       <Portfolio />

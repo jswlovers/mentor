@@ -6,7 +6,7 @@ export default function Avatar({ name, url, size = 40 }: { name: string; url: st
     return <img src={url} alt={`${name} 프로필 사진`} style={style} className="shrink-0 rounded-full border border-border bg-surface-2 object-cover" />;
   }
   return (
-    <span aria-hidden style={{ ...style, fontSize: Math.round(size * 0.42) }} className="flex shrink-0 items-center justify-center rounded-full bg-rose-500/20 font-bold text-rose-300">
+    <span aria-hidden style={{ ...style, fontSize: Math.round(size * 0.42) }} className="flex shrink-0 items-center justify-center rounded-full bg-rose-100 font-bold text-rose-300">
       {[...name.trim()][0] ?? "?"}
     </span>
   );

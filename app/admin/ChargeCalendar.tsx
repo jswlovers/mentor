@@ -46,7 +46,7 @@ export default function ChargeCalendar({ refreshKey }: { refreshKey?: unknown })
   const month = sum(weeks.flat().filter((k) => k.startsWith(monthKey)));
   const { today } = kstToday();
   const move = (delta: number) => { const d = new Date(Date.UTC(y, m + delta, 1)); setYm({ y: d.getUTCFullYear(), m: d.getUTCMonth() }); setSel(null); };
-  const nav = "rounded border border-border px-2 py-0.5 text-xs text-foreground hover:border-white/30";
+  const nav = "rounded border border-border px-2 py-0.5 text-xs text-foreground hover:border-foreground/30";
 
   return (
     <div className="mb-4 rounded-lg border border-border p-3">
@@ -78,14 +78,14 @@ export default function ChargeCalendar({ refreshKey }: { refreshKey?: unknown })
                     const inMonth = k.startsWith(monthKey);
                     return (
                       <td key={k} className="border border-border p-0 align-top">
-                        <button onClick={() => setSel(sel === k ? null : k)} className={`h-16 w-full p-1 text-left transition hover:bg-white/5 ${inMonth ? "" : "opacity-40"} ${sel === k ? "bg-white/10" : ""}`}>
+                        <button onClick={() => setSel(sel === k ? null : k)} className={`h-16 w-full p-1 text-left transition hover:bg-foreground/5 ${inMonth ? "" : "opacity-40"} ${sel === k ? "bg-foreground/10" : ""}`}>
                           <span className={`block ${k === today ? "font-bold text-rose-400" : "text-muted"}`}>{Number(k.slice(8))}</span>
                           {d && <><span className="block truncate font-semibold text-emerald-400">{d.amount.toLocaleString()}</span><span className="block text-muted">{d.count}건</span></>}
                         </button>
                       </td>
                     );
                   })}
-                  <td className="border border-border bg-white/5 p-1 text-right align-middle">
+                  <td className="border border-border bg-foreground/5 p-1 text-right align-middle">
                     <span className="block font-semibold">{w.amount.toLocaleString()}</span>
                     <span className="block text-muted">{w.count}건</span>
                   </td>

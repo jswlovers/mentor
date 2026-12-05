@@ -121,7 +121,7 @@ export default function ColorQna() {
       </form>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {SAMPLE_QUESTIONS.map((q) => (
-          <button key={q} type="button" onClick={() => { setQuestion(q); ask(q); }} className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-muted hover:text-foreground">{q}</button>
+          <button key={q} type="button" onClick={() => { setQuestion(q); ask(q); }} className="rounded-full bg-foreground/5 px-2.5 py-1 text-[11px] text-muted hover:text-foreground">{q}</button>
         ))}
       </div>
       {error ? <p className="mt-3 text-xs text-rose-400" role="status">{error}</p> : null}

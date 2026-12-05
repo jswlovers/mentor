@@ -56,7 +56,7 @@ export default function Account() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="cursor-pointer rounded-lg border border-border px-3 py-1.5 text-sm text-foreground hover:border-white/30">
+          <label className="cursor-pointer rounded-lg border border-border px-3 py-1.5 text-sm text-foreground hover:border-foreground/30">
             {me.photoUrl ? "사진 바꾸기" : "사진 올리기"}
             <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={async (e) => {
               const file = e.target.files?.[0];
@@ -86,7 +86,7 @@ export default function Account() {
               const r = await api("/api/account/profile", jsonInit("POST", { salon: salon ?? me.salon ?? "" }));
               setPhotoMsg(r.ok ? "직장명을 저장했어요." : r.data.error || "저장하지 못했어요");
               if (r.ok) { setSalon(null); notifyMeChanged(); }
-            }} className="shrink-0 rounded-lg border border-border px-3 text-sm text-foreground hover:border-white/30">저장</button>
+            }} className="shrink-0 rounded-lg border border-border px-3 text-sm text-foreground hover:border-foreground/30">저장</button>
           </div>
         )}
         {photoMsg && <p className="text-xs text-muted">{photoMsg}</p>}
@@ -108,7 +108,7 @@ export default function Account() {
           <>
             <div className="flex gap-2">
               <input className={input} inputMode="numeric" placeholder="휴대폰 번호 (010-1234-5678)" value={phone} onChange={(e) => setPhone(e.target.value)} />
-              <button onClick={requestCode} className="shrink-0 rounded-lg border border-border px-3 text-sm text-foreground hover:border-white/30">인증번호 받기</button>
+              <button onClick={requestCode} className="shrink-0 rounded-lg border border-border px-3 text-sm text-foreground hover:border-foreground/30">인증번호 받기</button>
             </div>
             {sent && (
               <>

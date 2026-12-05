@@ -48,7 +48,7 @@ function SalonView() {
   if (error) return (
     <div className="space-y-2 p-8 text-center text-sm text-muted">
       <p>매장 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>
-      <button onClick={load} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-white/30">다시 시도</button>
+      <button onClick={load} className="rounded-lg border border-border px-4 py-1.5 text-foreground hover:border-foreground/30">다시 시도</button>
     </div>
   );
   if (!me || salon === undefined) return <p className="p-8 text-center text-sm text-muted">불러오는 중…</p>;
@@ -117,14 +117,14 @@ function NoSalon({ code: initialCode, onDone }: { code: string; onDone: () => vo
       </div>
       <form onSubmit={join} className="space-y-2 rounded-xl border border-border bg-surface p-4">
         <h2 className="text-sm font-semibold">초대 코드로 들어가기</h2>
-        {preview && <p className="rounded-lg bg-rose-500/10 p-2 text-sm"><b>{preview.name}</b>에서 초대했어요 · 직원 {preview.memberCount}명</p>}
+        {preview && <p className="rounded-lg bg-rose-50 p-2 text-sm"><b>{preview.name}</b>에서 초대했어요 · 직원 {preview.memberCount}명</p>}
         <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={6} placeholder="원장님께 받은 6자리 코드" className={`${input} font-mono tracking-widest`} />
         <button disabled={busy || code.length !== 6} className="w-full rounded-lg bg-rose-500 py-2.5 text-sm font-medium text-white hover:bg-rose-400 disabled:opacity-50">들어가기</button>
       </form>
       <form onSubmit={create} className="space-y-2 rounded-xl border border-border bg-surface p-4">
         <h2 className="text-sm font-semibold">새 매장 만들기 <span className="font-normal text-muted">(만든 사람이 원장이 돼요)</span></h2>
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="매장 이름 (예: OO헤어 강남점)" className={input} />
-        <button disabled={busy || name.trim().length < 2} className="w-full rounded-lg border border-border bg-surface-2 py-2.5 text-sm font-medium text-foreground hover:border-white/30 disabled:opacity-50">매장 만들기</button>
+        <button disabled={busy || name.trim().length < 2} className="w-full rounded-lg border border-border bg-surface-2 py-2.5 text-sm font-medium text-foreground hover:border-foreground/30 disabled:opacity-50">매장 만들기</button>
       </form>
       {msg && <p className="text-sm text-rose-300">{msg}</p>}
     </div>

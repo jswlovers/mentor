@@ -7,9 +7,9 @@ type Kind = "work" | "off" | "edu" | "event";
 type Ev = { id: number; kind: Kind; date: string; start_time: string | null; end_time: string | null; title: string; author_id: string; member_id: string | null; member_name: string | null };
 const KINDS: Record<Kind, { label: string; dot: string; chip: string }> = {
   work: { label: "근무", dot: "bg-emerald-400", chip: "bg-emerald-500/15 text-emerald-300" },
-  off: { label: "휴무", dot: "bg-slate-400", chip: "bg-white/10 text-foreground/80" },
+  off: { label: "휴무", dot: "bg-slate-400", chip: "bg-foreground/10 text-foreground/80" },
   edu: { label: "교육", dot: "bg-sky-400", chip: "bg-sky-500/15 text-sky-300" },
-  event: { label: "매장 일정", dot: "bg-rose-400", chip: "bg-rose-500/15 text-rose-300" },
+  event: { label: "매장 일정", dot: "bg-rose-400", chip: "bg-rose-100 text-rose-300" },
 };
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -64,7 +64,7 @@ export default function Calendar({ salon, meId, initialDate }: { salon: Salon; m
 
   return (
     <div className="space-y-4">
-      {offToday.length > 0 && <p className="rounded-lg bg-white/5 px-3 py-2 text-xs">오늘 휴무: <b>{offToday.join(", ")}</b></p>}
+      {offToday.length > 0 && <p className="rounded-lg bg-foreground/5 px-3 py-2 text-xs">오늘 휴무: <b>{offToday.join(", ")}</b></p>}
       <div className="flex items-center justify-between">
         <button onClick={() => move(-1)} className="rounded-lg px-3 py-1 text-muted hover:text-foreground" aria-label="이전 달">‹</button>
         <b>{view.y}년 {view.m0 + 1}월</b>
@@ -79,7 +79,7 @@ export default function Calendar({ salon, meId, initialDate }: { salon: Salon; m
           const evs = byDate.get(d) ?? [];
           return (
             <button key={d} onClick={() => setSelected(d)} aria-pressed={selected === d} aria-label={`${view.m0 + 1}월 ${i + 1}일 일정 ${evs.length}개`}
-              className={`flex h-14 flex-col items-center rounded-lg border pt-1 transition ${selected === d ? "border-rose-500 bg-rose-500/10" : "border-transparent hover:bg-white/5"}`}>
+              className={`flex h-14 flex-col items-center rounded-lg border pt-1 transition ${selected === d ? "border-rose-500 bg-rose-50" : "border-transparent hover:bg-foreground/5"}`}>
               <span className={d === today ? "rounded-full bg-rose-500 px-1.5 font-bold text-white" : ""}>{i + 1}</span>
               <span className="mt-1 flex flex-wrap justify-center gap-0.5">
                 {evs.slice(0, 4).map((e) => <span key={e.id} className={`h-1.5 w-1.5 rounded-full ${KINDS[e.kind].dot}`} />)}

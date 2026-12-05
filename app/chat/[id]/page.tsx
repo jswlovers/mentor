@@ -224,7 +224,7 @@ export default function Chat() {
     const priceGrade = pickOk && pick === GROUP ? Math.min(...groupOnline.map((x) => x.grade)) : pickedExpert ? pickedExpert.grade : minGrade;
     const fee = gradeFee(tierKey, priceGrade);
     const random = !pick || !pickOk;
-    const pill = (on: boolean) => `rounded-xl border p-3 text-left transition ${on ? "border-rose-500 bg-rose-500/10" : "border-border bg-surface hover:border-white/20"}`;
+    const pill = (on: boolean) => `rounded-xl border p-3 text-left transition ${on ? "border-rose-500 bg-rose-50" : "border-border bg-surface hover:border-foreground/20"}`;
     return (
       <div className="mx-auto max-w-xl space-y-4 px-6 py-8">
         <h1 className="text-lg font-bold">실시간 전문가 상담 신청</h1>
@@ -328,7 +328,7 @@ export default function Chat() {
               </ul>
               <p className="mt-3">내 코인: <b>{status.coins.toLocaleString()}</b></p>
             </div>
-            {status.coins < fee && <Link href="/coins" className="block rounded-lg border border-border py-2 text-center text-sm hover:border-white/30">코인 충전하러 가기</Link>}
+            {status.coins < fee && <Link href="/coins" className="block rounded-lg border border-border py-2 text-center text-sm hover:border-foreground/30">코인 충전하러 가기</Link>}
             {err && <p className="text-sm text-rose-400">{err}</p>}
             <button onClick={() => post("/api/consultations", { roomId, tier: tierKey, ...(random ? { grade: minGrade } : pick === GROUP ? { expertIds: groupOnline.map((x) => x.id) } : { expertId: pick }) })} className="w-full rounded-lg bg-rose-500 py-3 font-medium text-white hover:bg-rose-400">{won(fee)} 결제하고 상담 시작</button>
           </>
@@ -385,7 +385,7 @@ export default function Chat() {
         <span>
           {isAsker ? <>질문자(나) · 전문가: {status.expertId ? <Link href={`/experts/${status.expertId}`} className="underline">{status.expertName}</Link> : "대기 중"}</> : `전문가(나) · 질문자: ${status.askerName}`}
           {isAsker && ` · 잔액 ${status.coins.toLocaleString()}`}
-          {status.tier && <span className="ml-1 rounded bg-rose-500/15 px-1.5 py-0.5 text-[11px] text-rose-300">{TIERS[status.tier].label}</span>}
+          {status.tier && <span className="ml-1 rounded bg-rose-100 px-1.5 py-0.5 text-[11px] text-rose-300">{TIERS[status.tier].label}</span>}
           {!!status.grade && <span className="ml-1"><GradeBadge grade={status.grade} /></span>}
         </span>
         <span className="flex shrink-0 gap-2">
@@ -404,7 +404,7 @@ export default function Chat() {
             <p className="mt-0.5 text-amber-300/80">{AUTO_REFUND_MINUTES}분 안에 참여하는 전문가가 없으면 자동으로 전액 환불돼요. 메시지를 남겨두면 참여한 전문가가 볼 수 있어요.</p>
           </div>
         )}
-        {!open && <p className="rounded-lg bg-white/5 p-2 text-center text-xs text-muted">{status.status === "cancelled" ? "취소된 상담이에요 (전액 환불)" : "종료된 상담이에요"}</p>}
+        {!open && <p className="rounded-lg bg-foreground/5 p-2 text-center text-xs text-muted">{status.status === "cancelled" ? "취소된 상담이에요 (전액 환불)" : "종료된 상담이에요"}</p>}
         {msgs.map((m) => {
           const mine = m.sender_id === me?.id;
           return (
@@ -441,15 +441,15 @@ export default function Chat() {
           )}
           {file && <p className="text-xs text-muted">{file.type.startsWith("video/") ? "🎬" : "📎"} {file.name} ({(file.size / 1024 / 1024).toFixed(1)}MB) <button type="button" onClick={() => setFile(null)} className="underline">취소</button></p>}
           <div className="flex gap-1.5">
-            <button type="button" onClick={() => requestCall("voice")} className="rounded-lg border border-border px-2 text-lg hover:border-white/30" title="보이스톡">📞</button>
-            <button type="button" onClick={() => requestCall("video")} className="rounded-lg border border-border px-2 text-lg hover:border-white/30" title="페이스톡">📹</button>
+            <button type="button" onClick={() => requestCall("voice")} className="rounded-lg border border-border px-2 text-lg hover:border-foreground/30" title="보이스톡">📞</button>
+            <button type="button" onClick={() => requestCall("video")} className="rounded-lg border border-border px-2 text-lg hover:border-foreground/30" title="페이스톡">📹</button>
             {canAttach && (
-              <label className="flex cursor-pointer items-center rounded-lg border border-border px-2 text-lg hover:border-white/30" title="사진/파일">
+              <label className="flex cursor-pointer items-center rounded-lg border border-border px-2 text-lg hover:border-foreground/30" title="사진/파일">
                 📎<input type="file" accept={PHOTO_ACCEPT} className="hidden" onChange={(e) => { pickFile(e.target.files?.[0] ?? null); e.target.value = ""; }} />
               </label>
             )}
             {canVideo && (
-              <label className="flex cursor-pointer items-center rounded-lg border border-border px-2 text-lg hover:border-white/30" title={`영상 (최대 ${MAX_VIDEO_BYTES / 1024 / 1024}MB)`}>
+              <label className="flex cursor-pointer items-center rounded-lg border border-border px-2 text-lg hover:border-foreground/30" title={`영상 (최대 ${MAX_VIDEO_BYTES / 1024 / 1024}MB)`}>
                 🎬<input type="file" accept={VIDEO_ACCEPT} className="hidden" onChange={(e) => { pickFile(e.target.files?.[0] ?? null); e.target.value = ""; }} />
               </label>
             )}

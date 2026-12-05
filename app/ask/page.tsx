@@ -74,7 +74,7 @@ function Ask() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-xl space-y-4 px-6 py-8">
       {group.length > 0 && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm">
+        <div className="rounded-xl border border-rose-500/30 bg-rose-50 p-3 text-sm">
           <div className="flex items-center justify-between gap-2">
             <p>⚡ 지금 온라인인 전문가 <b>{group.length}명</b>에게 질문해요</p>
             <Link href="/ask" className="shrink-0 text-xs text-muted underline">해제</Link>
@@ -90,7 +90,7 @@ function Ask() {
         </div>
       )}
       {target && (
-        <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3">
+        <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-50 p-3">
           <Avatar name={target.name} url={target.photoUrl} size={48} />
           <div className="min-w-0 flex-1 text-sm">
             <p><b>{target.name}</b> 전문가에게 질문해요</p>

@@ -32,7 +32,7 @@ export default function BusinessInfo() {
               href={`https://www.ftc.go.kr/bizCommPop.do?wrkr_no=${digits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-white/20 underline-offset-2 hover:text-foreground"
+              className="underline decoration-foreground/20 underline-offset-2 hover:text-foreground"
             >
               사업자정보 확인
             </a>

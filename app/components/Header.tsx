@@ -68,15 +68,15 @@ export default function Header() {
                   <path d="M28 36 Q24 48 10 54 Q32 50 42 38 Z" />
                 </g>
               </defs>
-              <use href="#tagline-cloud" fill="#efc9d5" stroke="#efc9d5" strokeWidth="2.5" />
-              <use href="#tagline-cloud" fill="#fff7f9" />
+              <use href="#tagline-cloud" fill="#c9d7ea" stroke="#c9d7ea" strokeWidth="2.5" />
+              <use href="#tagline-cloud" fill="#f7f9fc" />
             </svg>
             <span className="absolute inset-x-0 top-0 flex h-[29px] items-center justify-center pl-1 text-[10px] text-rose-300" style={{ fontFamily: "var(--font-soft)" }}>
               {SITE_TAGLINE}…
             </span>
           </span>
           <span className="flex items-baseline gap-2">
-            <span className="text-xl font-extrabold tracking-tight text-rose-500">{SITE_LOGO}</span>
+            <span className="text-xl font-extrabold tracking-tight text-accent">{SITE_LOGO}</span>
             <span className="text-xs text-muted">{SITE_NAME}</span>
           </span>
         </Link>

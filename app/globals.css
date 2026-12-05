@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* 밝고 따뜻한 톤: 아이보리 배경, 흰 카드, 차분한 로즈(헤이쌤 고유색) 포인트 */
+/* 밝고 따뜻한 톤: 웜 베이지 배경, 크림 카드, 잉크 네이비 포인트 + 코발트 블루 로고 */
 :root {
-  --background: #fbf7f4;
-  --foreground: #2a2326;
-  --surface: #ffffff;
-  --surface-2: #f8f1ee;
-  --border: #efe4df;
-  --muted: #8b7f7c;
-  --primary: #c2456a;
-  --accent: #c2456a;
+  --background: #f3efe8;
+  --foreground: #1c2029;
+  --surface: #fcfbf7;
+  --surface-2: #f6f3ec;
+  --border: #e3ddd2;
+  --muted: #777670;
+  --primary: #23466f;
+  --accent: #3168b8;
 }
 
 @theme inline {
@@ -24,15 +24,15 @@
   --font-sans: var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: var(--font-body), sans-serif;
 
-  /* 포인트 색(rose)을 차분한 로즈로. 밝은 배경에서 읽히도록 글자용 200~400은 진하게 둔다. */
-  --color-rose-50: #fdf2f5;
-  --color-rose-100: #fae3ea;
-  --color-rose-200: #8f2f4d;
-  --color-rose-300: #a63a5b;
-  --color-rose-400: #b8436a;
-  --color-rose-500: #c2456a;
-  --color-rose-600: #a8385a;
-  --color-rose-700: #8f2f4d;
+  /* 포인트 색(코드의 rose-*)을 잉크 네이비 계열로. 밝은 배경에서 읽히도록 글자용 200~400은 진하게 둔다. */
+  --color-rose-50: #eef3f9;
+  --color-rose-100: #dfe8f4;
+  --color-rose-200: #1d3a5e;
+  --color-rose-300: #24456d;
+  --color-rose-400: #2b5283;
+  --color-rose-500: #23466f;
+  --color-rose-600: #1b3858;
+  --color-rose-700: #142b45;
 
   /* 어두운 배경용으로 밝게 잡혀 있던 상태 색을 밝은 배경에 맞게 진하게 */
   --color-amber-200: #7a5200;
@@ -53,11 +53,11 @@ body {
 
 /* 카드: 크림색 면에 아주 옅은 그림자 */
 .bg-surface {
-  box-shadow: 0 1px 2px rgb(90 40 55 / 0.04), 0 6px 20px rgb(90 40 55 / 0.05);
+  box-shadow: 0 1px 2px rgb(40 50 70 / 0.04), 0 6px 20px rgb(40 50 70 / 0.05);
 }
 
 ::selection {
-  background: #fae3ea;
+  background: #dfe8f4;
 }
 
 /* 페이지 대표 제목: 굵고 촘촘한 큰 글씨 */

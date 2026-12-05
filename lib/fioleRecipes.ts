@@ -305,9 +305,9 @@ export function fioleRecipeLine(r: FioleRecipe): string {
 }
 
 /** 추천 결과 안내 문구: 목표 컬러에 맞는 피오레 배합 예시. 피오레를 고르면 2개, 아니면 1개만 보여준다. */
-export function fioleRecipeNotes(targetName: string, brandId?: string): string[] {
+export function fioleRecipeNotes(targetName: string, brandIds: string[] = []): string[] {
   const hits = FIOLE_RECIPES.filter((r) => r.targets.includes(targetName));
   return hits
-    .slice(0, brandId === "fiole" ? 2 : 1)
+    .slice(0, brandIds.includes("fiole") ? 2 : 1)
     .map((r) => `피오레 배합 예시 · ${fioleRecipeLine(r)}. 모발 상태와 시술 전 레벨에 맞춰 조정하세요.`);
 }

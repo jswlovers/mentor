@@ -382,11 +382,26 @@ export default function ColorAiPage() {
   const [targetLevel, setTargetLevel] = useState<number>(TARGET_COLORS[0].level);
   const [selectedHistory, setSelectedHistory] = useState<string[]>([]);
   const [grayPercent, setGrayPercent] = useState(0);
-  const [brandId, setBrandId] = useState(DYE_BRANDS[0].id);
+  // 사용 브랜드는 여러 개 고를 수 있다(다른 브랜드 넘버끼리 혼합). viewBrandId는 보유 넘버를 고르는 중인 브랜드.
+  const [brandIds, setBrandIds] = useState<string[]>([DYE_BRANDS[0].id]);
+  const [viewBrandId, setViewBrandId] = useState(DYE_BRANDS[0].id);
   const [lineId, setLineId] = useState("all");
   const [showAllShades, setShowAllShades] = useState(false);
   const [selectedTubes, setSelectedTubes] = useState<string[]>([]);
-  const brand = DYE_BRANDS.find((b) => b.id === brandId) ?? DYE_BRANDS[0];
+  const brand = DYE_BRANDS.find((b) => b.id === viewBrandId) ?? DYE_BRANDS[0];
+  const toggleBrand = (id: string) => {
+    setLineId("all");
+    if (brandIds.includes(id)) {
+      if (brandIds.length === 1) return; // 최소 한 브랜드는 남긴다
+      const rest = brandIds.filter((b) => b !== id);
+      setBrandIds(rest);
+      setSelectedTubes((tubes) => tubes.filter((t) => findShade(t)?.brand.id !== id));
+      if (viewBrandId === id) setViewBrandId(rest[0]);
+    } else {
+      setBrandIds([...brandIds, id]);
+      setViewBrandId(id);
+    }
+  };
   const [thickness, setThickness] = useState("보통모");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [measured, setMeasured] = useState<Measured | null>(null);
@@ -531,7 +546,7 @@ export default function ColorAiPage() {
         targetName: selectedColor.name,
         targetLevel,
         history: grayPercent ? [...selectedHistory, grayHistoryLabel(grayPercent)] : selectedHistory,
-        brandId,
+        brandIds,
         tubes: selectedTubes,
         thickness,
       }),
@@ -694,13 +709,40 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
               <LevelBar selected={targetLevel} markers={analysis ? [analysis.root, analysis.mid, analysis.end] : []} onSelect={setTargetLevel} />
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <label className="text-sm font-bold">사용 브랜드<select value={brandId} onChange={(e) => { setBrandId(e.target.value); setLineId("all"); setSelectedTubes([]); }} className={selectCls}>{DYE_BRANDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
+            <div className="mt-5">
+              <div className="flex items-center justify-between"><h3 className="text-sm font-bold">사용 브랜드</h3><span className="text-xs text-muted">여러 개 선택 · 브랜드끼리 혼합 가능</span></div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {DYE_BRANDS.map((b) => {
+                  const on = brandIds.includes(b.id);
+                  return (
+                    <button key={b.id} type="button" aria-pressed={on} onClick={() => toggleBrand(b.id)}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-rose-500 bg-rose-500 text-white" : "border-border bg-surface text-muted hover:text-foreground"}`}>
+                      {on ? "✓ " : ""}{b.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="mt-4">
               <label className="text-sm font-bold">모발 굵기<select value={thickness} onChange={(e) => setThickness(e.target.value)} className={selectCls}><option>보통모</option><option>가는 모발</option><option>굵은 모발</option></select></label>
             </div>
 
             <div className="mt-5">
               <div className="flex items-center justify-between"><h3 className="text-sm font-bold">보유 염모제</h3><span className="text-xs text-muted">{selectedTubes.length}개 선택</span></div>
+              {brandIds.length > 1 ? (
+                <div className="mt-2 flex gap-1 overflow-x-auto rounded-lg bg-surface-2 p-1">
+                  {brandIds.map((id) => {
+                    const b = DYE_BRANDS.find((x) => x.id === id);
+                    const count = selectedTubes.filter((t) => findShade(t)?.brand.id === id).length;
+                    return (
+                      <button key={id} type="button" onClick={() => { setViewBrandId(id); setLineId("all"); }}
+                        className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold transition ${viewBrandId === id ? "bg-surface text-rose-300 shadow-sm" : "text-muted hover:text-foreground"}`}>
+                        {b?.name ?? id}{count ? ` · ${count}` : ""}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
               <p className="mt-1 text-[11px] leading-4 text-muted">목표 컬러({selectedColor.name})와 목표 레벨({targetLevel}레벨)에 맞는 넘버만 보여줘요. 가지고 있는 넘버를 골라주세요.</p>
               <div className="mt-2 flex items-center gap-2">
                 <select value={lineId} onChange={(e) => setLineId(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs text-foreground">
@@ -709,12 +751,12 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
                 </select>
                 <label className="flex shrink-0 items-center gap-1.5 text-xs text-muted"><input type="checkbox" checked={showAllShades} onChange={(e) => setShowAllShades(e.target.checked)} />전체 넘버 보기</label>
               </div>
-              <TubePicker brandId={brandId} lineId={lineId} target={selectedColor} targetLevel={targetLevel} currentLevel={analysis ? currentLevelOf(analysis.root, analysis.mid, analysis.end) : undefined} selected={selectedTubes} onToggle={(id) => toggle(id, selectedTubes, setSelectedTubes)} showAll={showAllShades} />
+              <TubePicker brandId={viewBrandId} lineId={lineId} target={selectedColor} targetLevel={targetLevel} currentLevel={analysis ? currentLevelOf(analysis.root, analysis.mid, analysis.end) : undefined} selected={selectedTubes} onToggle={(id) => toggle(id, selectedTubes, setSelectedTubes)} showAll={showAllShades} />
               {selectedTubes.length > 0 ? (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {selectedTubes.map((id) => {
                     const ref = findShade(id);
-                    return <button key={id} type="button" onClick={() => toggle(id, selectedTubes, setSelectedTubes)} className="rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-semibold text-rose-300">{ref ? `${ref.line.name} ${ref.shade.code}` : id} ✕</button>;
+                    return <button key={id} type="button" onClick={() => toggle(id, selectedTubes, setSelectedTubes)} className="rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-semibold text-rose-300">{ref ? `${brandIds.length > 1 ? `${ref.brand.name.split(" (")[0]} · ` : ""}${ref.line.name} ${ref.shade.code}` : id} ✕</button>;
                   })}
                 </div>
               ) : null}

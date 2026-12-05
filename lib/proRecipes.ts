@@ -79,10 +79,9 @@ export const PRO_RECIPES: ProRecipe[] = [
 ];
 
 /** 추천 결과 안내 문구: 목표 컬러에 맞는 현장 레시피. 고른 브랜드의 레시피를 앞에 둔다. */
-export function proRecipeNotes(targetName: string, brandId?: string): string[] {
-  const hits = PRO_RECIPES.filter((r) => r.targets.includes(targetName)).sort(
-    (a, b) => Number(!!brandId && b.brandIds.includes(brandId)) - Number(!!brandId && a.brandIds.includes(brandId)),
-  );
+export function proRecipeNotes(targetName: string, brandIds: string[] = []): string[] {
+  const uses = (r: ProRecipe) => Number(r.brandIds.some((id) => brandIds.includes(id)));
+  const hits = PRO_RECIPES.filter((r) => r.targets.includes(targetName)).sort((a, b) => uses(b) - uses(a));
   return hits.slice(0, 2).map((r) => {
     const tips = r.tips.length ? ` (${r.tips.join(", ")})` : "";
     return `현장 원장 레시피 · ${r.brandLabel}: ${r.formula} → ${r.mood}${tips}. 염색모 기준, 버진모는 리프트업 후 진행.`;

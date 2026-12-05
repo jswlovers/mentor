@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const { rootLevel, midLevel, endLevel, undertone, targetName, targetLevel, history, brandId, tubes, thickness, useCoins } = body ?? {};
+  const { rootLevel, midLevel, endLevel, undertone, targetName, targetLevel, history, brandId, brandIds, tubes, thickness, useCoins } = body ?? {};
 
   if (!isLevel(rootLevel) || !isLevel(midLevel) || !isLevel(endLevel)) {
     return Response.json({ error: "모발 사진을 먼저 분석해주세요" }, { status: 400 });
@@ -76,6 +76,7 @@ export async function POST(req: Request) {
     targetName,
     targetLevel,
     history,
+    brandIds: Array.isArray(brandIds) ? brandIds.filter((b): b is string => typeof b === "string").slice(0, 10) : undefined,
     brandId: typeof brandId === "string" ? brandId : undefined,
     tubes,
     thickness: typeof thickness === "string" ? thickness : undefined,

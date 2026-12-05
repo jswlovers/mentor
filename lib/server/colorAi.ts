@@ -51,6 +51,9 @@ export type RecommendInput = {
   targetName: string;
   targetLevel?: number;
   history: string[];
+  /** 사용 브랜드(여러 개 가능). 서로 다른 브랜드 넘버끼리 섞을 수 있다. */
+  brandIds?: string[];
+  /** 예전 클라이언트 호환용 단일 브랜드 */
   brandId?: string;
   tubes: string[];
   thickness?: string;
@@ -97,7 +100,13 @@ export function computeRecommendation(input: RecommendInput): Formula {
     ...(grayPercent ? [grayHistoryLabel(grayPercent)] : []),
   ];
   const owned = input.tubes.map(findShade).filter((r): r is ShadeRef => !!r);
-  const brand = input.brandId ? findBrand(input.brandId) : owned[0]?.brand;
+  // 사용 브랜드: 고른 브랜드 전부. 없으면 보유 넘버의 브랜드들.
+  const brandIdList = input.brandIds?.length ? input.brandIds : input.brandId ? [input.brandId] : [];
+  const brands = [...new Set([...brandIdList, ...owned.map((r) => r.brand.id)])]
+    .map((id) => findBrand(id))
+    .filter((b): b is NonNullable<typeof b> => !!b);
+  const refsOf = (pick: (sh: ShadeRef["shade"]) => boolean): ShadeRef[] =>
+    brands.flatMap((b) => b.lines.flatMap((line) => line.shades.filter(pick).map((shade) => ({ brand: b, line, shade }))));
   const mainFamilies: readonly ToneFamily[] = target.families;
 
   const currentLevel = currentLevelOf(input.rootLevel, input.midLevel, input.endLevel);
@@ -141,14 +150,12 @@ export function computeRecommendation(input: RecommendInput): Formula {
   if (!primary) {
     primaryOwned = false;
     matchScore -= 10;
-    const candidates: ShadeRef[] = (brand?.lines ?? []).flatMap((line) =>
-      line.shades.filter((sh) => mainFamilies.includes(sh.family) && !sh.guessed).map((shade) => ({ brand: brand!, line, shade })),
-    ).filter(usable);
+    const candidates: ShadeRef[] = refsOf((sh) => mainFamilies.includes(sh.family) && !sh.guessed).filter(usable);
     primary = nearestByFamily(candidates, mainFamilies, shadeLevel);
     notes.push(
       primary
         ? `보유 염모제 중 ${familyNames(mainFamilies)} 계열이 없어요. ${shadeLabel(primary)} 구매 후 진행해주세요.`
-        : `선택한 브랜드에 ${familyNames(mainFamilies)} 계열 넘버가 없어요. 다른 브랜드를 선택해주세요.`,
+        : `선택한 브랜드에 ${familyNames(mainFamilies)} 계열 넘버가 없어요. 다른 브랜드를 추가로 선택해주세요.`,
     );
   } else if (!toning && primary.shade.level !== null && Math.abs(primary.shade.level - shadeLevel) >= 2) {
     matchScore -= 6;
@@ -156,6 +163,9 @@ export function computeRecommendation(input: RecommendInput): Formula {
   } else if (toneUp && primary.shade.level !== null && primary.shade.level !== shadeLevel) {
     notes.push(`톤업 공식상 ${shadeLevel}레벨 넘버가 맞지만 보유한 ${familyNames(mainFamilies)} 계열에 ${shadeLevel}레벨이 없어 가장 가까운 ${shadeLabel(primary)}(${primary.shade.level}레벨)를 골랐어요.`);
   }
+
+  // 산화제·토닝 팁은 메인 넘버의 브랜드 기준
+  const brand = primary?.brand ?? brands[0];
 
   // 2) 보정(보색 원리): 목표 레벨에서 드러나는 잔류 색소를 색상환의 보색 계열로 지운다.
   //    밝히면 목표 레벨의 잔류 색소가, 어둡게·같은 레벨이면 지금 모발의 잔류 색소가 결과에 남는다.
@@ -174,10 +184,12 @@ export function computeRecommendation(input: RecommendInput): Formula {
       notes.push(`목표 톤(${target.name}) 자체가 ${targetLevel}레벨의 ${fillerName} 색소를 채워줘서 조정색을 따로 넣지 않았어요.`);
     } else {
       secondary = nearestByFamily(owned.filter((r) => r !== primary), fillers, targetLevel);
-      if (!secondary && brand) {
+      if (!secondary && brands.length) {
         secondaryOwned = false;
-        const pool: ShadeRef[] = brand.lines.flatMap((line) => line.shades.filter((sh) => fillers.includes(sh.family) && !sh.guessed).map((shade) => ({ brand, line, shade })));
-        secondary = nearestByFamily(pool, fillers, targetLevel);
+        // 구매 제안은 메인 넘버와 같은 브랜드를 먼저 본다.
+        const pool = refsOf((sh) => fillers.includes(sh.family) && !sh.guessed);
+        const same = pool.filter((r) => r.brand.id === primary?.brand.id);
+        secondary = nearestByFamily(same, fillers, targetLevel) ?? nearestByFamily(pool, fillers, targetLevel);
       }
       notes.push(
         secondary
@@ -220,11 +232,11 @@ export function computeRecommendation(input: RecommendInput): Formula {
   } else if (toning) {
     // 토닝은 클리어 희석이 기본. 보유 클리어가 없으면 같은 브랜드 클리어를 구매 목록으로 제안한다.
     diluter = owned.filter((r) => r.shade.family === "clear").sort(byClear)[0];
-    if (!diluter && brand) {
+    if (!diluter && brands.length) {
       diluterOwned = false;
-      diluter = brand.lines
-        .flatMap((line) => line.shades.filter((sh) => sh.family === "clear").map((shade) => ({ brand, line, shade })))
-        .sort(byClear)[0];
+      // 클리어는 메인 넘버와 같은 브랜드 것을 먼저 제안한다.
+      const clears = refsOf((sh) => sh.family === "clear");
+      diluter = (clears.filter((r) => r.brand.id === primary?.brand.id).length ? clears.filter((r) => r.brand.id === primary?.brand.id) : clears).sort(byClear)[0];
     }
   } else if (needsDilute) {
     diluter = owned.find((r) => r.shade.family === "clear");
@@ -251,6 +263,14 @@ export function computeRecommendation(input: RecommendInput): Formula {
     grams: weights[i],
     owned: t === primary ? primaryOwned : t === diluter ? diluterOwned : t === secondary ? secondaryOwned : true,
   }));
+
+  // 다른 브랜드끼리 섞는 배합이면 어느 넘버가 어느 브랜드인지와 주의점을 알려준다.
+  const mixBrands = [...new Set(slots.map((t) => t.brand.id))];
+  if (mixBrands.length > 1) {
+    notes.push(
+      `브랜드 혼합 배합: ${slots.map((t) => `${shadeLabel(t)}(${t.brand.name})`).join(", ")}. 산화제는 메인 넘버 브랜드(${brand?.name ?? ""}) 제품을 쓰고, 브랜드마다 발색 농도가 달라 소량 스트랜드 테스트 후 진행하세요.`,
+    );
+  }
 
   // 산화제: 밝혀야 하는 폭이 클수록 고볼륨. 손상/탈색 이력이 있으면 한 단계 낮춘다. 토닝은 저농도.
   const devSteps = [3, 4.5, 6, 9];
@@ -329,8 +349,8 @@ export function computeRecommendation(input: RecommendInput): Formula {
   }
 
   notes.push(...harmonyNotes(target.name));
-  notes.push(...proRecipeNotes(target.name, brand?.id));
-  notes.push(...fioleRecipeNotes(target.name, brand?.id));
+  notes.push(...proRecipeNotes(target.name, brands.map((b) => b.id)));
+  notes.push(...fioleRecipeNotes(target.name, brands.map((b) => b.id)));
   notes.push(
     ...colorBasicNotes({
       targetName: target.name,

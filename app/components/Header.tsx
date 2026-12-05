@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { SITE_LOGO, SITE_NAME, SITE_TAGLINE } from "@/lib/server/site";
+import { SITE_LOGO, SITE_NAME } from "@/lib/server/site";
 import { useEffect } from "react";
 import { api, jsonInit, notifyMeChanged, useMe } from "@/lib/client";
 import Avatar from "./Avatar";
@@ -51,30 +51,6 @@ export default function Header() {
     <header className="sticky top-0 z-10 border-b border-border bg-surface/90 px-4 py-3 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/" className="flex flex-col items-start leading-tight">
-          {/* 구름 말풍선: 원 여러 개를 테두리색으로 한 번, 채움색으로 한 번 겹쳐 그려 바깥 윤곽만 남긴다 */}
-          <span className="relative mb-0.5 ml-1 block h-[34px] w-[68px]">
-            <svg viewBox="0 -4 120 60" className="absolute inset-0 h-full w-full" aria-hidden>
-              <defs>
-                <g id="tagline-cloud">
-                  <circle cx="22" cy="26" r="13" />
-                  <circle cx="40" cy="16" r="13" />
-                  <circle cx="62" cy="13" r="14" />
-                  <circle cx="84" cy="16" r="13" />
-                  <circle cx="100" cy="26" r="12" />
-                  <circle cx="80" cy="31" r="12" />
-                  <circle cx="54" cy="32" r="12" />
-                  <circle cx="32" cy="32" r="10" />
-                  <rect x="22" y="18" width="78" height="18" />
-                  <path d="M28 36 Q24 48 10 54 Q32 50 42 38 Z" />
-                </g>
-              </defs>
-              <use href="#tagline-cloud" fill="#b9d5f0" stroke="#b9d5f0" strokeWidth="2.5" />
-              <use href="#tagline-cloud" fill="#ffffff" />
-            </svg>
-            <span className="absolute inset-x-0 top-0 flex h-[29px] items-center justify-center pl-1 text-[10px] text-rose-300" style={{ fontFamily: "var(--font-soft)" }}>
-              {SITE_TAGLINE}…
-            </span>
-          </span>
           <span className="flex items-baseline gap-2">
             <span className="text-xl font-extrabold tracking-tight text-accent">{SITE_LOGO}</span>
             <span className="text-xs text-muted">{SITE_NAME}</span>

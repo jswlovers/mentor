@@ -68,7 +68,7 @@ export default function Home() {
     <div className="pb-16">
       <section className="border-b border-border px-6 py-10 md:px-10 md:py-14">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose-400">Hey, SAM</p>
-        <h1 className="display-title mt-3 break-keep text-3xl sm:text-4xl md:text-6xl">
+        <h1 className="display-title mt-3 break-keep text-3xl sm:text-4xl md:text-5xl">
           {me ? `${me.name}님, 오늘도 좋은 헤어 되세요` : "지금, 전문가에게 물어보세요"}
         </h1>
         <p className="mt-2 text-sm text-muted md:text-base">질문·1:1 상담·컬러 진단까지 한 곳에서 해결해요.</p>

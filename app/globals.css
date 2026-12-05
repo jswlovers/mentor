@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* 밝고 차분한 톤: 웜 베이지 배경, 크림 카드, 딥그린 포인트 */
+/* 밝고 따뜻한 톤: 아이보리 배경, 흰 카드, 차분한 로즈(헤이쌤 고유색) 포인트 */
 :root {
-  --background: #f3efe8;
-  --foreground: #1b1b1a;
-  --surface: #fcfbf7;
-  --surface-2: #f6f3ec;
-  --border: #e3ddd2;
-  --muted: #7b776f;
-  --primary: #1b3a33;
-  --accent: #6bb33e;
+  --background: #fbf7f4;
+  --foreground: #2a2326;
+  --surface: #ffffff;
+  --surface-2: #f8f1ee;
+  --border: #efe4df;
+  --muted: #8b7f7c;
+  --primary: #c2456a;
+  --accent: #c2456a;
 }
 
 @theme inline {
@@ -22,17 +22,17 @@
   --color-primary: var(--primary);
   --color-accent: var(--accent);
   --font-sans: var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-display: "Helvetica Neue", Arial, var(--font-body), sans-serif;
+  --font-display: var(--font-body), sans-serif;
 
-  /* 기존 포인트 색(rose)을 딥그린 계열로 바꾼다. 밝은 배경에서 읽히도록 300~400도 진하게 둔다. */
-  --color-rose-50: #eef3ef;
-  --color-rose-100: #dfe9e2;
-  --color-rose-200: #2f5a4e;
-  --color-rose-300: #24493f;
-  --color-rose-400: #234a40;
-  --color-rose-500: #1b3a33;
-  --color-rose-600: #142c26;
-  --color-rose-700: #10241f;
+  /* 포인트 색(rose)을 차분한 로즈로. 밝은 배경에서 읽히도록 글자용 200~400은 진하게 둔다. */
+  --color-rose-50: #fdf2f5;
+  --color-rose-100: #fae3ea;
+  --color-rose-200: #8f2f4d;
+  --color-rose-300: #a63a5b;
+  --color-rose-400: #b8436a;
+  --color-rose-500: #c2456a;
+  --color-rose-600: #a8385a;
+  --color-rose-700: #8f2f4d;
 
   /* 어두운 배경용으로 밝게 잡혀 있던 상태 색을 밝은 배경에 맞게 진하게 */
   --color-amber-200: #7a5200;
@@ -53,17 +53,17 @@ body {
 
 /* 카드: 크림색 면에 아주 옅은 그림자 */
 .bg-surface {
-  box-shadow: 0 1px 2px rgb(60 50 30 / 0.04), 0 4px 16px rgb(60 50 30 / 0.04);
+  box-shadow: 0 1px 2px rgb(90 40 55 / 0.04), 0 6px 20px rgb(90 40 55 / 0.05);
 }
 
 ::selection {
-  background: #dfe9e2;
+  background: #fae3ea;
 }
 
 /* 페이지 대표 제목: 굵고 촘촘한 큰 글씨 */
 .display-title {
   font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }

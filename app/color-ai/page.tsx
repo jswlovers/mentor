@@ -560,7 +560,7 @@ ${r.data.cost.toLocaleString()}코인으로 1회 더 추천받을까요? (보유
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">Color Diagnosis</p>
         <div className="mt-1 flex items-end justify-between gap-3">
           <div>
-            <h1 className="display-title mt-1 break-keep text-3xl sm:text-4xl md:text-6xl">컬러핏 AI</h1>
+            <h1 className="display-title mt-1 break-keep text-3xl sm:text-4xl md:text-5xl">컬러핏 AI</h1>
             <p className="mt-1 text-sm text-muted">모발 상태에 맞는 염색 배합을 설계하세요.</p>
           </div>
           <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-bold text-muted">BETA</span>

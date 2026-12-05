@@ -51,6 +51,11 @@ export const BRAND_TONING: Record<string, { developer: string; clear: string }> 
     developer: "잇츠 에이블 디벨로퍼 1.5%·3% 판매",
     clear: "잇츠 에이블 믹스 라이트·클리어, 칼라루시드 00 쉬머링 글로스",
   },
+  // 호유: 공식 차트에서 산화제 농도는 확인하지 못해 저농도 원칙만 안내한다.
+  hoyu: {
+    developer: "토닝은 저농도 산화제를 쓰세요 (호유 산화제 농도는 판매처에서 확인)",
+    clear: "프로스텝 루미셔스 CLEAR, 고명도 12레벨 넘버 (LT·LT/SH·LIFT는 밝히는 제품이라 희석용이 아니에요)",
+  },
   fiole: {
     developer: "쿠알루시아 공식 차트: 1~13레벨은 1:1, 14레벨은 1:2 혼합",
     clear: "쿠알루시아 클리어0·하이라이트너14·밀키 화이트10",

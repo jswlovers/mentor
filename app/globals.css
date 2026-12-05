@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* 밝고 따뜻한 톤: 웜 베이지 배경, 크림 카드, 잉크 네이비 포인트 + 코발트 블루 로고 */
+/* 밝고 따뜻한 톤: 웜 베이지 배경, 크림 카드, 연한 스카이 블루 포인트 */
 :root {
   --background: #f3efe8;
   --foreground: #1c2029;
@@ -8,8 +8,8 @@
   --surface-2: #f6f3ec;
   --border: #e3ddd2;
   --muted: #777670;
-  --primary: #23466f;
-  --accent: #3168b8;
+  --primary: #3d86cc;
+  --accent: #4a90d6;
 }
 
 @theme inline {
@@ -24,15 +24,15 @@
   --font-sans: var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: var(--font-body), sans-serif;
 
-  /* 포인트 색(코드의 rose-*)을 잉크 네이비 계열로. 밝은 배경에서 읽히도록 글자용 200~400은 진하게 둔다. */
-  --color-rose-50: #eef3f9;
-  --color-rose-100: #dfe8f4;
-  --color-rose-200: #1d3a5e;
-  --color-rose-300: #24456d;
-  --color-rose-400: #2b5283;
-  --color-rose-500: #23466f;
-  --color-rose-600: #1b3858;
-  --color-rose-700: #142b45;
+  /* 포인트 색(코드의 rose-*)을 연한 스카이 블루 계열로. 밝은 배경에서 읽히도록 글자용 200~400은 진하게 둔다. */
+  --color-rose-50: #eaf3fc;
+  --color-rose-100: #d8e9f8;
+  --color-rose-200: #255d93;
+  --color-rose-300: #2c6aa6;
+  --color-rose-400: #3478b8;
+  --color-rose-500: #3d86cc;
+  --color-rose-600: #3274b3;
+  --color-rose-700: #285f94;
 
   /* 어두운 배경용으로 밝게 잡혀 있던 상태 색을 밝은 배경에 맞게 진하게 */
   --color-amber-200: #7a5200;
@@ -57,7 +57,7 @@ body {
 }
 
 ::selection {
-  background: #dfe8f4;
+  background: #d8e9f8;
 }
 
 /* 페이지 대표 제목: 굵고 촘촘한 큰 글씨 */

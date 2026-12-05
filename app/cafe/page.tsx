@@ -7,7 +7,7 @@ export const metadata:Metadata={title:'라운지 | 헤이쌤',description:'미�
 export default async function CafePage({searchParams}:{searchParams:Promise<{board?:string}>}) {
  const {board}=await searchParams;
  return <div className="pb-16">
-  <section className="border-b border-border px-6 py-10 md:px-10">
+  <section className="border-b border-rose-100 bg-rose-50 px-6 py-10 md:px-10">
    <p className="text-xs font-bold tracking-widest text-rose-400">BEAUTY LOUNGE</p><h1 className="display-title mt-3 break-keep text-3xl sm:text-4xl md:text-5xl">라운지</h1>
    <p className="mt-3 text-sm text-muted">이야기와 배움부터 일자리, 쇼핑, 동료와의 만남까지.</p>
    <nav aria-label="라운지 서비스" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

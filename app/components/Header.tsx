@@ -48,7 +48,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-10 border-b border-border bg-surface/90 px-4 py-3 backdrop-blur-md">
+    <header className="sticky top-0 z-10 border-b border-rose-100 bg-rose-50/95 px-4 py-3 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/" className="flex flex-col items-start leading-tight">
           {/* 구름 말풍선: 원 여러 개를 테두리색으로 한 번, 채움색으로 한 번 겹쳐 그려 바깥 윤곽만 남긴다 */}
@@ -68,8 +68,8 @@ export default function Header() {
                   <path d="M28 36 Q24 48 10 54 Q32 50 42 38 Z" />
                 </g>
               </defs>
-              <use href="#tagline-cloud" fill="#c9d7ea" stroke="#c9d7ea" strokeWidth="2.5" />
-              <use href="#tagline-cloud" fill="#f7f9fc" />
+              <use href="#tagline-cloud" fill="#b9d5f0" stroke="#b9d5f0" strokeWidth="2.5" />
+              <use href="#tagline-cloud" fill="#ffffff" />
             </svg>
             <span className="absolute inset-x-0 top-0 flex h-[29px] items-center justify-center pl-1 text-[10px] text-rose-300" style={{ fontFamily: "var(--font-soft)" }}>
               {SITE_TAGLINE}…
